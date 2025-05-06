@@ -1,15 +1,43 @@
-# SQLServer-Util
+# 概要
 
-## Overview
+> 関連するソースファイル
 
-SQLServer-Util is a comprehensive toolkit for SQL Server monitoring, management, and troubleshooting. It serves SQL Server database administrators, developers, and DevOps engineers by providing scripts and utilities to identify performance bottlenecks, troubleshoot issues, and automate common administrative tasks. 
+SQLServer-Utilは、データベース管理者と開発者がMicrosoft SQL Server環境を効果的に監視、管理、診断するためのツール、スクリプト、およびユーティリティの包括的なコレクションです。このリポジトリは、様々な診断クエリ、監視ソリューション、管理ユーティリティ、およびDevOps統合コンポーネントを単一のリソースにまとめています。
 
-The repository contains PowerShell scripts for real-time monitoring, SQL queries for retrieving system information from Dynamic Management Views (DMVs), reference documentation for performance counters, and tools for managing SQL Server Managed Instances in Azure. It enables users to effectively monitor blocking chains, analyze active sessions, track memory utilization, measure index performance, and deploy databases through CI/CD pipelines.
+個々のコンポーネントに関する具体的なドキュメントについては、それぞれの専用ページを参照してください：
 
-The toolkit is designed to be modular, allowing administrators to use individual components as needed based on their specific requirements. Whether you're investigating a performance issue, setting up monitoring, or automating deployment, SQLServer-Util provides the necessary tools and references.
+* 監視ツールについては、[監視ツール](Monitoring-Tools)を参照
+* 管理ユーティリティについては、[管理ユーティリティ](Management-Utilities)を参照
+* DevOps統合については、[DevOps統合](DevOps-Integration)を参照
 
-## Wiki Pages
+# リポジトリの目的と範囲
 
-* [Project Organization](Project-Organization) - Details about the repository structure and main components
-* [Glossary](Glossary) - Glossary of codebase-specific terms
-* [Tools](Tools) - External tools and resources
+SQLServer-Utilリポジトリは複数の目的を果たします：
+
+1. **監視**: リアルタイムのパフォーマンスデータをキャプチャし、ブロッキングチェーンを追跡し、アクティブセッションを監視し、パフォーマンスカウンターメトリクスを収集するためのツールを提供します
+2. **診断**: SQL Serverのパフォーマンス問題をトラブルシューティングするために、動的管理ビュー（DMV）を対象とする多数のクエリを提供します
+3. **管理**: 特にAzure SQL管理インスタンス向けのSQL Serverインスタンスを管理するためのユーティリティを含みます
+4. **リファレンス**: SQL Server内部、DBCCコマンド、およびトレースフラグに関する包括的なドキュメントを含みます
+5. **DevOps**: CI/CDパイプラインと監視システム用の統合コンポーネントを提供します
+
+このリポジトリは、クイック診断スクリプトが必要な人から高度な監視インフラストラクチャを実装するユーザーまで、あらゆるレベルのSQL Server専門家のための実用的なツールキットとなることを目指しています。
+
+出典: [README.md](https://github.com/MasayukiOzawa/SQLServer-Util/blob/master/README.md), 行4-27
+
+# リポジトリ構造
+
+リポジトリは機能カテゴリ別に整理されており、各ディレクトリにはSQL Server管理の特定の側面に関連するスクリプトとユーティリティが含まれています。
+
+出典：[https://github.com/MasayukiOzawa/SQLServer-Util/blob/37a02e72/"PowerShell](https://github.com/MasayukiOzawa/SQLServer-Util/blob/37a02e72/"PowerShell) ツール（PowerShell/）
+
+# DevOps統合
+
+# 監視システムのデータフロー
+
+# 関連リソース
+
+# ユースケース
+
+# 既存のリソース
+
+* [ツール](Tools) - 外部ツールとリソース
