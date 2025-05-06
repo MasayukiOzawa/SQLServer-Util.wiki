@@ -1,84 +1,84 @@
-# Project Organization
+# プロジェクト構成
 
-The repository is organized by functional areas, with each directory focusing on a specific aspect of SQL Server management and monitoring:
+このリポジトリは機能領域ごとに整理されており、各ディレクトリはSQL Server管理と監視の特定の側面に焦点を当てています：
 
-## Core Systems and Services
+## コアシステムとサービス
 
-1. **Blocking Chain Monitoring**
-   - `Lock/BlockingChain.ps1`: A PowerShell script that identifies and reports on blocking chains within SQL Server instances
-   - Uses recursive queries against system views to build a visual representation of blocking relationships
-   - Outputs JSON-formatted data with blocking session details including SQL text and resource information
+1. **ブロッキングチェーン監視**
+   - `Lock/BlockingChain.ps1`：SQL Serverインスタンス内のブロッキングチェーンを識別して報告するPowerShellスクリプト
+   - システムビューに対する再帰的クエリを使用して、ブロッキング関係の視覚的な表現を構築
+   - SQLテキストやリソース情報を含むブロッキングセッションの詳細をJSON形式で出力
 
-2. **SQL Database Managed Instance Tools**
-   - `SQL Database Managed Instance/Set-MIPortForward.ps1`: Configures port forwarding to Azure SQL Managed Instances
-   - Uses Windows `netsh` commands to create port forwarding rules
-   - Queries system views in the MI to determine the correct endpoint information
+2. **SQL Database管理インスタンスツール**
+   - `SQL Database Managed Instance/Set-MIPortForward.ps1`：Azure SQL管理インスタンスへのポート転送を設定
+   - Windows `netsh`コマンドを使用してポート転送ルールを作成
+   - 正しいエンドポイント情報を決定するためにMIのシステムビューをクエリ
 
-3. **DMV Query Collection**
-   - Various `.sql` files organized in directories such as `Query/`, `Lock/`, `Wait/`, `Index/`
-   - Retrieves information from system views and DMVs for different aspects of SQL Server operation
-   - Main entry point is through execution of individual SQL scripts
+3. **DMVクエリコレクション**
+   - `Query/`、`Lock/`、`Wait/`、`Index/`などのディレクトリに整理された様々な`.sql`ファイル
+   - SQL Server操作の異なる側面についてシステムビューとDMVから情報を取得
+   - 個々のSQLスクリプトの実行を通じたメインエントリポイント
 
-4. **Real-time Session Monitoring**
-   - `Tools/EZMonitor/SessionMonitor.ps1`: Monitors active SQL Server sessions in real-time
-   - Displays information about queries, resource usage, and wait statistics
-   - Uses PowerShell's Out-GridView for an interactive display of session data
+4. **リアルタイムセッション監視**
+   - `Tools/EZMonitor/SessionMonitor.ps1`：SQL Serverセッションをリアルタイムで監視
+   - クエリ、リソース使用率、待機統計に関する情報を表示
+   - セッションデータのインタラクティブな表示にPowerShellのOut-GridViewを使用
 
-5. **Performance Counter Reference**
-   - `Performance Monitor/README.md`: Comprehensive documentation of performance counters
-   - Organized into OS, SQL Server, and AlwaysOn categories
-   - Includes recommended thresholds and interpretation guidance
+5. **パフォーマンスカウンターリファレンス**
+   - `Performance Monitor/README.md`：パフォーマンスカウンターの包括的なドキュメント
+   - OS、SQL Server、AlwaysOnカテゴリに整理
+   - 推奨しきい値と解釈ガイダンスを含む
 
-6. **DBCC and Trace Flag Reference**
-   - `DBCC/Trace Flag.sql`: Documents trace flags for modifying SQL Server behavior
-   - `DBCC/DBCC Command.sql`: Reference for DBCC commands used for administration and troubleshooting
-   - Includes usage examples and compatibility information
+6. **DBCCとトレースフラグリファレンス**
+   - `DBCC/Trace Flag.sql`：SQL Serverの動作を変更するためのトレースフラグのドキュメント
+   - `DBCC/DBCC Command.sql`：管理とトラブルシューティングに使用されるDBCCコマンドのリファレンス
+   - 使用例と互換性情報を含む
 
-7. **Database CI/CD Pipeline**
-   - `CI_CD/Azure DevOps/Build_DBProject.yml`: Azure DevOps pipeline for database projects
-   - Builds and deploys database projects using DACPACs
-   - Integrates with Datadog monitoring via containerized agents
+7. **データベースCI/CDパイプライン**
+   - `CI_CD/Azure DevOps/Build_DBProject.yml`：データベースプロジェクト用のAzure DevOpsパイプライン
+   - DACPACを使用したデータベースプロジェクトのビルドとデプロイ
+   - コンテナ化されたエージェントを介したDatadog監視との統合
 
-## Main Files and Directories
+## 主要ファイルとディレクトリ
 
-- `Lock/`: Contains scripts related to locks and blocking, including the high-priority `BlockingChain.ps1`
-- `SQL Database Managed Instance/`: Tools for working with Azure SQL Managed Instances
-- `Performance Monitor/`: Documentation of performance counters for monitoring
-- `DBCC/`: References for DBCC commands and trace flags
-- `Query/`: Scripts for retrieving information about running queries
-- `Wait/`: Scripts for analyzing wait statistics
-- `Index/`: Scripts for monitoring index usage and maintenance
-- `Memory/`: Scripts for analyzing memory usage
-- `Tools/EZMonitor/`: Real-time monitoring tools
-- `CI_CD/`: CI/CD pipeline configurations
-- `Datadog/`: Datadog monitoring integration
-- `Database Project/`: Example database project with schema definitions
-- `PowerShell/`: PowerShell scripts for various SQL Server operations
-- `README.md`: Main documentation file providing an overview of the repository
+- `Lock/`：ロックとブロッキングに関連するスクリプトを含む（高優先度の`BlockingChain.ps1`を含む）
+- `SQL Database Managed Instance/`：Azure SQL管理インスタンスを操作するためのツール
+- `Performance Monitor/`：監視用のパフォーマンスカウンターのドキュメント
+- `DBCC/`：DBCCコマンドとトレースフラグのリファレンス
+- `Query/`：実行中のクエリに関する情報を取得するためのスクリプト
+- `Wait/`：待機統計を分析するためのスクリプト
+- `Index/`：インデックスの使用状況と保守を監視するためのスクリプト
+- `Memory/`：メモリ使用状況を分析するためのスクリプト
+- `Tools/EZMonitor/`：リアルタイム監視ツール
+- `CI_CD/`：CI/CDパイプライン設定
+- `Datadog/`：Datadog監視統合
+- `Database Project/`：スキーマ定義を含むサンプルデータベースプロジェクト
+- `PowerShell/`：様々なSQL Server操作用のPowerShellスクリプト
+- `README.md`：リポジトリの概要を提供するメインドキュメントファイル
 
-## Main Functions and Classes
+## 主要機能とクラス
 
 1. **BlockingChain.ps1**
-   - Uses recursive CTEs to identify blocking chains
-   - Main functionality: Detects and reports on sessions blocking other sessions
-   - Outputs JSON with blocking hierarchy information
+   - ブロッキングチェーンを識別するために再帰的CTEを使用
+   - 主な機能：他のセッションをブロックしているセッションを検出して報告
+   - ブロッキング階層情報をJSONで出力
 
 2. **Set-MIPortForward.ps1**
-   - Main function: Configures port forwarding to Azure SQL Managed Instances
-   - Uses `netsh interface portproxy` commands
-   - Queries SQL MI system views to get endpoint information
+   - 主な機能：Azure SQL管理インスタンスへのポート転送を設定
+   - `netsh interface portproxy`コマンドを使用
+   - エンドポイント情報を取得するためにSQL MIシステムビューをクエリ
 
 3. **SessionMonitor.ps1**
-   - Main function: Continuously monitors active SQL sessions
-   - Uses DMVs to collect session information
-   - Displays results in a PowerShell Grid View
+   - 主な機能：アクティブなSQLセッションを継続的に監視
+   - セッション情報を収集するためにDMVを使用
+   - PowerShell Grid Viewで結果を表示
 
 4. **Install-SQLServer.ps1**
-   - PowerShell DSC configuration for SQL Server installation
-   - Uses the `xSQLServer` DSC module
-   - Defines Configuration blocks for LCM and SQLServer
+   - SQL Serverインストール用のPowerShell DSC設定
+   - `xSQLServer` DSCモジュールを使用
+   - LCMとSQLServerの設定ブロックを定義
 
-5. **SQL Query Scripts**
-   - Various SQL scripts that query DMVs for system information
-   - Most scripts follow a pattern of joining several system views to provide comprehensive information
-   - Scripts are organized by functional area (locks, waits, queries, etc.)
+5. **SQLクエリスクリプト**
+   - システム情報を取得するための様々なSQLスクリプト
+   - ほとんどのスクリプトは、包括的な情報を提供するために複数のシステムビューを結合するパターンに従う
+   - スクリプトは機能領域（ロック、待機、クエリなど）ごとに整理
