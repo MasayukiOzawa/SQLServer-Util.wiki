@@ -1,15 +1,15 @@
 # SQLServer-Util
 
-## Overview
+## 概要
 
-SQLServer-Util is a comprehensive toolkit for SQL Server monitoring, management, and troubleshooting. It serves SQL Server database administrators, developers, and DevOps engineers by providing scripts and utilities to identify performance bottlenecks, troubleshoot issues, and automate common administrative tasks. 
+SQLServer-Utilは、SQL Serverの監視、管理、およびトラブルシューティングのための包括的なツールキットです。このリポジトリは、SQL Serverデータベース管理者、開発者、DevOpsエンジニアに、パフォーマンスのボトルネックを特定し、問題をトラブルシューティングし、一般的な管理タスクを自動化するためのスクリプトとユーティリティを提供します。
 
-The repository contains PowerShell scripts for real-time monitoring, SQL queries for retrieving system information from Dynamic Management Views (DMVs), reference documentation for performance counters, and tools for managing SQL Server Managed Instances in Azure. It enables users to effectively monitor blocking chains, analyze active sessions, track memory utilization, measure index performance, and deploy databases through CI/CD pipelines.
+このリポジトリには、リアルタイム監視用のPowerShellスクリプト、動的管理ビュー（DMV）からシステム情報を取得するためのSQLクエリ、パフォーマンスカウンターのリファレンスドキュメント、およびAzureでのSQL Server管理インスタンスを管理するためのツールが含まれています。ブロッキングチェーンの監視、アクティブセッションの分析、メモリ使用率の追跡、インデックスパフォーマンスの測定、CI/CDパイプラインを通じたデータベースのデプロイなどを効果的に行うことができます。
 
-The toolkit is designed to be modular, allowing administrators to use individual components as needed based on their specific requirements. Whether you're investigating a performance issue, setting up monitoring, or automating deployment, SQLServer-Util provides the necessary tools and references.
+このツールキットはモジュール式に設計されており、管理者は特定の要件に基づいて個々のコンポーネントを必要に応じて使用できます。パフォーマンスの問題を調査する場合でも、監視をセットアップする場合でも、デプロイメントを自動化する場合でも、SQLServer-Utilは必要なツールとリファレンスを提供します。
 
-## Wiki Pages
+## Wikiページ
 
-* [Project Organization](Project-Organization) - Details about the repository structure and main components
-* [Glossary](Glossary) - Glossary of codebase-specific terms
-* [Tools](Tools) - External tools and resources
+* [プロジェクト構成](Project-Organization) - リポジトリの構造と主要コンポーネントの詳細
+* [用語集](Glossary) - コードベース固有の用語の定義
+* [ツール](Tools) - 外部ツールとリソース

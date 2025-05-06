@@ -1,51 +1,51 @@
-# Glossary of codebase-specific terms
+# コードベース固有の用語集
 
-1. **BlockingChain**: Script that identifies SQL blocking relationships in a tree structure. [`Lock/BlockingChain.ps1`]
+1. **BlockingChain**：ツリー構造でSQLブロッキング関係を識別するスクリプト。[`Lock/BlockingChain.ps1`]
 
-2. **blocked_path**: String showing the path of blocked processes (e.g., "1 <- 2 <- 3"). [`Lock/BlockingChain.ps1`]
+2. **blocked_path**：ブロックされたプロセスのパスを示す文字列（例：「1 <- 2 <- 3」）。[`Lock/BlockingChain.ps1`]
 
-3. **Set-MIPortForward**: PowerShell script for configuring port forwarding to SQL Managed Instances. [`SQL Database Managed Instance/Set-MIPortForward.ps1`]
+3. **Set-MIPortForward**：SQL管理インスタンスへのポート転送を設定するPowerShellスクリプト。[`SQL Database Managed Instance/Set-MIPortForward.ps1`]
 
-4. **netsh portproxy**: Windows networking command used to create port forwarding rules. [`SQL Database Managed Instance/Set-MIPortForward.ps1`]
+4. **netsh portproxy**：ポート転送ルールを作成するために使用されるWindowsネットワークコマンド。[`SQL Database Managed Instance/Set-MIPortForward.ps1`]
 
-5. **SQLServerUtil**: The repository's collection of utilities for retrieving info from system views. [`README.md`]
+5. **SQLServerUtil**：システムビューから情報を取得するためのリポジトリのユーティリティコレクション。[`README.md`]
 
-6. **DMVs (Dynamic Management Views)**: SQL Server views that provide internal server state information. [Various .sql files]
+6. **DMV（動的管理ビュー）**：内部サーバー状態情報を提供するSQL Serverビュー。[様々な.sqlファイル]
 
-7. **SessionMonitor**: PowerShell script that displays real-time information about active sessions. [`Tools/EZMonitor/SessionMonitor.ps1`]
+7. **SessionMonitor**：アクティブセッションに関するリアルタイム情報を表示するPowerShellスクリプト。[`Tools/EZMonitor/SessionMonitor.ps1`]
 
-8. **EZMonitor**: Collection of tools for simplified monitoring of SQL Server activities. [`Tools/EZMonitor/`]
+8. **EZMonitor**：SQL Serverアクティビティの簡易監視ツールのコレクション。[`Tools/EZMonitor/`]
 
-9. **Trace Flag**: Configuration that modifies SQL Server behavior, set via DBCC TRACEON. [`DBCC/Trace Flag.sql`]
+9. **トレースフラグ**：DBCC TRACEONを介して設定される、SQL Serverの動作を変更する設定。[`DBCC/Trace Flag.sql`]
 
-10. **DBCC Command**: Database Console Command for maintenance and diagnostic tasks. [`DBCC/DBCC Command.sql`]
+10. **DBCCコマンド**：メンテナンスと診断タスクのためのデータベースコンソールコマンド。[`DBCC/DBCC Command.sql`]
 
-11. **SQL Memory Model**: Memory management architecture used by SQL Server. [`Memory/System Memory.sql`]
+11. **SQLメモリモデル**：SQL Serverで使用されるメモリ管理アーキテクチャ。[`Memory/System Memory.sql`]
 
-12. **Page Life Expectancy (PLE)**: Time in seconds a page stays in buffer pool; lower values indicate memory pressure. [`Performance Monitor/README.md`]
+12. **ページ寿命予測（PLE）**：ページがバッファプールに滞在する秒数。値が低いとメモリ圧力を示す。[`Performance Monitor/README.md`]
 
-13. **DACPAC**: Data-tier Application Package for deploying database schema. [`CI_CD/Azure DevOps/Build_DBProject.yml`]
+13. **DACPAC**：データベーススキーマをデプロイするためのデータ層アプリケーションパッケージ。[`CI_CD/Azure DevOps/Build_DBProject.yml`]
 
-14. **ProjectDB**: Sample database project with schema definitions and deployment settings. [`Database Project/ProjectDB/`]
+14. **ProjectDB**：スキーマ定義とデプロイメント設定を含むサンプルデータベースプロジェクト。[`Database Project/ProjectDB/`]
 
-15. **xSQLServer**: PowerShell DSC module containing resources for SQL Server management. [`PowerShell/DSC/Install-SQLServer.ps1`]
+15. **xSQLServer**：SQL Server管理用のリソースを含むPowerShell DSCモジュール。[`PowerShell/DSC/Install-SQLServer.ps1`]
 
-16. **Datadog Agent**: Monitoring agent deployed as Azure Container Instance to collect SQL metrics. [`Datadog/Azure Container Instance/`]
+16. **Datadogエージェント**：SQLメトリクスを収集するためにAzure Container Instanceとしてデプロイされる監視エージェント。[`Datadog/Azure Container Instance/`]
 
-17. **Blocking Session ID**: SPID of a session that is blocking another session. [Various .sql files]
+17. **ブロッキングセッションID**：他のセッションをブロックしているセッションのSPID。[様々な.sqlファイル]
 
-18. **sys.dm_exec_requests**: DMV that returns information about each request executing in SQL Server. [Various .sql files]
+18. **sys.dm_exec_requests**：SQL Serverで実行中の各リクエストに関する情報を返すDMV。[様々な.sqlファイル]
 
-19. **sys.dm_os_waiting_tasks**: DMV that returns information about waiting tasks. [Various .sql files]
+19. **sys.dm_os_waiting_tasks**：待機中のタスクに関する情報を返すDMV。[様々な.sqlファイル]
 
-20. **sys.dm_exec_sql_text**: DMV that returns SQL text associated with a SQL handle. [Various .sql files]
+20. **sys.dm_exec_sql_text**：SQLハンドルに関連付けられたSQLテキストを返すDMV。[様々な.sqlファイル]
 
-21. **Buffer cache hit ratio**: Percentage of pages found in memory; important performance counter. [`Performance Monitor/README.md`]
+21. **バッファキャッシュヒット率**：メモリ内で見つかったページの割合。重要なパフォーマンスカウンター。[`Performance Monitor/README.md`]
 
-22. **Wait Statistics**: Data about what SQL Server sessions are waiting for; key for performance troubleshooting. [`Wait/`]
+22. **待機統計**：SQL Serverセッションが何を待っているかに関するデータ。パフォーマンストラブルシューティングの鍵。[`Wait/`]
 
-23. **DBCC MEMORYSTATUS**: Command replaced by DMVs for memory information. [`Memory/DBCC MEMORYSTATUS 相当の DMV.sql`]
+23. **DBCC MEMORYSTATUS**：メモリ情報用のDMVに置き換えられたコマンド。[`Memory/DBCC MEMORYSTATUS 相当の DMV.sql`]
 
-24. **Index Usage Statistics**: Data about how indexes are being used in the database. [`Index/`]
+24. **インデックス使用統計**：データベース内でインデックスがどのように使用されているかに関するデータ。[`Index/`]
 
-25. **AlwaysOn Counters**: Performance counters specific to Availability Groups. [`Performance Monitor/README.md`]
+25. **AlwaysOnカウンター**：可用性グループに固有のパフォーマンスカウンター。[`Performance Monitor/README.md`]
